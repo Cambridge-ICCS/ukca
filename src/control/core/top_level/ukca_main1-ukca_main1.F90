@@ -2478,14 +2478,16 @@ IF (ukca_config%l_ukca_chem) THEN
             stlist(:,stindex(1,item,section,im_index)), len_stlist,            &
             stash_levels, num_stash_levels+1)
 
-    ! Copy co2_interactive into STASH work array
-    item = 408
-    CALL copydiag_3d(stashwork50(si(item,section,im_index):                    &
-            si_last(item,section,im_index)),                                   &
-            co2_interactive(:,:,:),                                                     &
-            row_length, rows, model_levels,                                    &
-            stlist(:,stindex(1,item,section,im_index)), len_stlist,            &
-            stash_levels, num_stash_levels+1)
+    IF (ALLOCATED(co2_interactive)) THEN
+      ! Copy co2_interactive into STASH work array
+      item = 408
+      CALL copydiag_3d(stashwork50(si(item,section,im_index):                  &
+             si_last(item,section,im_index)),                                  &
+             co2_interactive(:,:,:),                                           &
+             row_length, rows, model_levels,                                   &
+             stlist(:,stindex(1,item,section,im_index)), len_stlist,           &
+             stash_levels, num_stash_levels+1)
+    END IF
 
     ! ASAD post-processing
     IF (.NOT. ukca_config%l_ukca_offline_be) THEN
