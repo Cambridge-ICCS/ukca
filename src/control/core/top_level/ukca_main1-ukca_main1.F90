@@ -2469,6 +2469,14 @@ IF (ukca_config%l_ukca_chem) THEN
             stlist(:,stindex(1,item,section,im_index)), len_stlist,            &
             stash_levels, num_stash_levels+1)
 
+    ! Copy cos_zenith_angle into STASH work array
+    section = UKCA_diag_sect
+    item = 10
+    CALL copydiag(stashwork50(si(item,section,im_index):                       &
+            si_last(item,section,im_index)),                                   &
+            cos_zenith_angle(:,:),                                             &
+            row_length, rows)
+
     ! Copy so4_sa into STASH work array
     item = 407
     CALL copydiag_3d(stashwork50(si(item,section,im_index):                    &
