@@ -29,4 +29,7 @@ IMPLICIT NONE
 
 REAL, SAVE, ALLOCATABLE :: trmol_post_chem(:,:,:,:)  ! moles
 
+! E4AI: solar zenith angle array
+REAL, SAVE, ALLOCATABLE :: solar_zenith_angle(:,:)  ! degrees
+
 END MODULE ukca_tracer_vars

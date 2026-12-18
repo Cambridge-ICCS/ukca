@@ -90,6 +90,9 @@ USE fastjx_solar2_mod,       ONLY: fastjx_solar2
 USE fastjx_photoj_mod,       ONLY: fastjx_photoj
 USE photol_solflux_mod,      ONLY: photol_solflux
 
+! E4AI: solar_zenith_angle allocation
+USE ukca_tracer_vars,        ONLY: solar_zenith_angle
+
 IMPLICIT NONE
 
 ! Dimensions of UKCA domain
@@ -305,6 +308,9 @@ tau                = i_hour*1.0+i_minute/60.0+i_second/3600.0                  &
 
 CALL fastjx_solar2 (timej, sin_latitude, pi_over_180*longitude,                &
                     photol_config%l_cal360)
+
+! E4AI: Store sza_2d for output
+solar_zenith_angle = sza_2d
 
 ! Modify solar flux if using solar cycle
 IF (photol_config%i_solcylc_type > 0) THEN
