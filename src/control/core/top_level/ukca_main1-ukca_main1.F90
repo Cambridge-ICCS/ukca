@@ -172,7 +172,7 @@ USE ukca_humidity_mod,      ONLY: ukca_vmrsat_liq, ukca_vmr_clear_sky
 USE asad_mod,               ONLY: nnaf, interval, advt, jpctr, jpspec, jpdd,   &
                                   jpdw, jppj
 
-USE ukca_tracer_vars,       ONLY: trmol_post_chem
+USE ukca_tracer_vars,       ONLY: trmol_post_chem, solar_zenith_angle
 USE ukca_cspecies,          ONLY: c_species, c_na_species, n_bro, n_h2o,       &
                                   n_hcl, n_no2, n_o3,                          &
                                   ukca_calc_cspecies, n_passive
@@ -2300,6 +2300,9 @@ IF (ukca_config%l_ukca_chem) THEN
       IF (.NOT. ALLOCATED(sea_salt_jet))                                       &
           ALLOCATE (sea_salt_jet  (row_length, rows, model_levels))
 
+      IF (.NOT. ALLOCATED(solar_zenith_angle))                                 &
+          ALLOCATE (solar_zenith_angle  (row_length, rows))
+
       CALL ukca_chemistry_ctl_tropraq(                                         &
            row_length, rows, model_levels,                                     &
            theta_field_size, tot_n_pnts,                                       &
@@ -2468,6 +2471,12 @@ IF (ukca_config%l_ukca_chem) THEN
             row_length, rows, model_levels,                                    &
             stlist(:,stindex(1,item,section,im_index)), len_stlist,            &
             stash_levels, num_stash_levels+1)
+
+    item = 10
+    CALL copydiag(stashwork50(si(item,section,im_index):                       &
+            si_last(item,section,im_index)),                                   &
+            solar_zenith_angle(:,:),                                           &
+            row_length, rows)
 
     ! Copy so4_sa into STASH work array
     item = 407
