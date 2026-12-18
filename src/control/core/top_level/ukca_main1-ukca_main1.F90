@@ -2299,8 +2299,9 @@ IF (ukca_config%l_ukca_chem) THEN
 
       IF (.NOT. ALLOCATED(sea_salt_jet))                                       &
           ALLOCATE (sea_salt_jet  (row_length, rows, model_levels))
-      IF (.NON. ALLOCATED(solar_zenith_angle)                                  &
-          ALLOCATE (sea_salt_jet  (row_length, rows))
+
+      IF (.NOT. ALLOCATED(solar_zenith_angle))                                 &
+          ALLOCATE (solar_zenith_angle  (row_length, rows))
 
       CALL ukca_chemistry_ctl_tropraq(                                         &
            row_length, rows, model_levels,                                     &
