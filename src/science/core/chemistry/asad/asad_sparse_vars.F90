@@ -107,7 +107,7 @@ SUBROUTINE setup_spfuljac()
 
 USE asad_mod, ONLY: specf, frpx, jpcspf, jpfrpx, jpmsp, jpspec,                &
                     madvtr, modified_map, ndepd, ndepw, nfrpx, njcoth, nltrf,  &
-                    nmsjac, nmzjac, nonzero_map,                               &
+                    nmsjac, nmzjac, nonzero_map, permuted_nonzero_map,         &
                     npdfr, nsjac1, nstst, ntabpd, ntrf, ntro3, nzjac1,         &
                     reorder, spfjsize_max, maxterms, maxfterms,                &
                     nposterms, nnegterms, nfracterms, posterms, negterms,      &
@@ -149,7 +149,6 @@ INTEGER :: activity(jpcspf)
 
 INTEGER :: permute(jpcspf,jpcspf)               ! permutation matrix
 INTEGER :: map(jpcspf,jpcspf)                   ! sparsity pattern of Jacobian
-INTEGER :: permuted_nonzero_map(jpcspf,jpcspf)  ! permuted map of nonzeros
 
 CHARACTER(LEN=errormessagelength) :: cmessage
 
@@ -277,7 +276,6 @@ DO i = 1, jpcspf
 END DO
 
 ! Determine permutation matrix P
-IF (.NOT. ALLOCATED(permute)) ALLOCATE(permute(jpcspf,jpcspf))
 permute(:,:) = 0
 DO i = 1, jpcspf
   permute(i,reorder(i)) = 1
@@ -449,7 +447,7 @@ USE asad_mod, ONLY: ctype, deriv, dpd, dpw, f, jpcspf, jpfm, jpif, jpmsp,      &
                     jpspec, linfam, madvtr, moffam, ndepd, ndepw, njcoth,      &
                     nmsjac, nodd, nsjac1, nstst, ntro3, prk, spfjsize_max,     &
                     nposterms, nnegterms, nfracterms, posterms, negterms,      &
-                    fracterms, base_tracer, ffrac, y, total
+                    fracterms, base_tracer, ffrac, y, total, nonzero_map
 USE parkind1, ONLY: jprb, jpim
 USE yomhook, ONLY: lhook, dr_hook
 
@@ -459,7 +457,6 @@ IMPLICIT NONE
 INTEGER, INTENT(IN) :: n_points
 REAL, INTENT(IN)    :: cdt
 REAL, INTENT(IN)    :: min_pivot
-INTEGER, INTENT(IN) :: nonzero_map(jpcspf,jpcspf)
 REAL, INTENT(OUT)   :: spfj(n_points,spfjsize_max)
 
 ! Local variables
@@ -620,8 +617,6 @@ REAL, INTENT(IN OUT)    :: bb(n_points,jpcspf)
 REAL, INTENT(OUT)       :: xx(n_points,jpcspf)
 REAL, INTENT(IN)        :: min_pivot
 REAL, INTENT(IN)        :: max_val
-INTEGER, INTENT(IN)     :: permuted_nonzero_map(jpcspf,jpcspf)
-INTEGER, INTENT(IN OUT) :: modified_map(jpcspf,jpcspf)
 REAL, INTENT(IN OUT)    :: spfj(1:n_points,1:spfjsize_max)
 
 ! Local variables
@@ -752,7 +747,7 @@ SUBROUTINE spresolv2(n_points, bb, xx, min_pivot, spfj, max_val)
 ! Part (c) back-substitution: find z where U z = w
 ! Part (d) determine x, apply transpose(P) to z, P'z = x
 
-USE asad_mod, ONLY: jpcspf, reorder, spfjsize_max
+USE asad_mod, ONLY: jpcspf, reorder, spfjsize_max, modified_map
 USE parkind1, ONLY: jprb, jpim
 USE yomhook, ONLY: lhook, dr_hook
 
@@ -763,7 +758,6 @@ INTEGER, INTENT(IN)  :: n_points
 REAL,    INTENT(IN)  :: bb(n_points,jpcspf)
 REAL,    INTENT(OUT) :: xx(n_points,jpcspf)
 REAL,    INTENT(IN)  :: min_pivot
-INTEGER, INTENT(IN)  :: modified_map(jpcspf,jpcspf)
 REAL,    INTENT(IN)  :: spfj(n_points,spfjsize_max)
 
 ! Maximum tolerated value for use in filtering step. Unused if negative
