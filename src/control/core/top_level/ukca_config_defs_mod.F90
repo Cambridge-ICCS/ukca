@@ -126,7 +126,7 @@ IF (ukca_config%l_ukca_trop) THEN
   n_3d_emissions = 1       ! aircraft NOX
   n_aero_tracers = 0
   ALLOCATE(em_chem_spec(n_chem_emissions+n_3d_emissions))
-  n_chem_tracers = 26 + 87
+  n_chem_tracers =  26
   nr_therm       = 102        ! thermal reactions
   nr_phot        = 27         ! photolytic ---"---
   nmax_strat_fluxdiags = n_chem_tracers
@@ -141,7 +141,7 @@ ELSE IF (ukca_config%l_ukca_tropisop .AND. ukca_config%l_ukca_achem) THEN
   n_chem_emissions = 19    ! 2D emission fields
   n_3d_emissions = 4       ! SO2_nat, BC & OC biomass, aircraft NOX
   n_aero_tracers = 9       ! DMS, SO2... aerosol precursor species
-  n_chem_tracers = 51 + 87
+  n_chem_tracers = 51
 
   ! add extra allocation for microplastics
   IF (ukca_config%l_ukca_mode .AND. glomap_config%i_mode_setup == 13) THEN
@@ -175,7 +175,7 @@ ELSE IF (ukca_config%l_ukca_tropisop .AND. .NOT. ukca_config%l_ukca_achem) THEN
   n_3d_emissions = 1       ! aircraft NOX
   n_aero_tracers = 0
   ALLOCATE(em_chem_spec(n_chem_emissions+n_3d_emissions))
-  n_chem_tracers = 49 + 87
+  n_chem_tracers = 49
   nr_therm       = 132
   nr_phot        = 35
   nmax_strat_fluxdiags = n_chem_tracers
@@ -189,7 +189,7 @@ ELSE IF (ukca_config%l_ukca_aerchem) THEN
   ! ======================================================
   n_chem_emissions = 18       ! Surface/ high-level emissions
   n_3d_emissions = 4          ! SO2_nat, aircraft NOX, OC & BC Biomass
-  n_chem_tracers = 26 + 87    ! advected chemical tracers
+  n_chem_tracers = 26         ! advected chemical tracers
   n_aero_tracers =  7         ! advected aerochem ---"---
   nr_therm       = 137        ! thermal reactions
   nr_phot        = 27         ! photolytic ---"---
@@ -221,7 +221,7 @@ ELSE IF (ukca_config%l_ukca_raq) THEN
   ! ========================================================
   n_chem_emissions  = 16
   n_3d_emissions    = 1       ! aircraft NOx
-  n_chem_tracers    = 40 + 87 ! advected chemical tracers
+  n_chem_tracers    = 40      ! advected chemical tracers
   n_aero_tracers    = 0       ! advected aerochem tracers
   nr_therm          = 192     ! thermal reactions
   nr_phot           = 23      ! photolytic reacs
@@ -239,7 +239,7 @@ ELSE IF (ukca_config%l_ukca_raqaero) THEN
   ! ========================================================
   n_chem_emissions  = 20
   n_3d_emissions    = 1       ! aircraft NOx
-  n_chem_tracers    = 40 + 87 ! advected chemical tracers
+  n_chem_tracers    = 40      ! advected chemical tracers
   n_aero_tracers    = 8       ! advected aerochem tracers
   nr_therm          = 197     ! thermal reactions
   nr_phot           = 23      ! photolytic reacs
@@ -286,7 +286,7 @@ ELSE IF (ukca_config%l_ukca_offline_be) THEN
   n_chem_emissions = 8    ! 2D emission fields
   n_3d_emissions = 3       ! SO2_nat, BC & OC biomass
   n_aero_tracers = 7       ! DMS, SO2... aerosol precursor species
-  n_chem_tracers = 87
+  n_chem_tracers = 0
 
   ! add extra allocation for microplastics
   IF (ukca_config%l_ukca_mode .AND. glomap_config%i_mode_setup == 13) THEN
@@ -329,7 +329,7 @@ ELSE IF (ukca_config%l_ukca_strat .OR. ukca_config%l_ukca_strattrop .OR.       &
              'CO        ','HCHO      ',                                        &
              'NO_aircrft']
       ! tracers and reactions:
-      n_chem_tracers = 37 + 87 ! CCMVal !!No H2OS, but does have H2O
+      n_chem_tracers  = 37   ! CCMVal !!No H2OS, but does have H2O
       nr_therm       = 135
       nr_phot        = 34
     ELSE ! USING AEROSOL CHEMISTRY
@@ -344,7 +344,7 @@ ELSE IF (ukca_config%l_ukca_strat .OR. ukca_config%l_ukca_strattrop .OR.       &
              'DMS       ','SO2_nat   ',                                        &
              'NO_aircrft']
       ! tracers and reactions:
-      n_chem_tracers  = 45 + 87
+      n_chem_tracers  = 45
       n_aero_tracers  = 8
       nr_therm        = 149
       nr_phot         = 38
@@ -362,7 +362,7 @@ ELSE IF (ukca_config%l_ukca_strat .OR. ukca_config%l_ukca_strattrop .OR.       &
           ['NO        ','CH4       ','CO        ','HCHO      ',                &
             'C2H6      ','C3H8      ','Me2CO     ','MeCHO     ',               &
             'C5H8      ','MeOH      ','NO_aircrft']
-      n_chem_tracers = 71 + 87    ! No chem tracers
+      n_chem_tracers = 71         ! No chem tracers
       nr_therm       = 220        ! thermal reactions
       nr_phot        = 55         ! photolytic (ATA)
 
@@ -389,7 +389,7 @@ ELSE IF (ukca_config%l_ukca_strat .OR. ukca_config%l_ukca_strattrop .OR.       &
       ELSE
         n_aero_tracers = 12
       END IF
-      n_chem_tracers = 71 + 87    ! No chem tracers
+      n_chem_tracers = 71         ! No chem tracers
       IF (ukca_config%l_ukca_trophet) THEN
         nr_therm     = 241        ! thermal reactions
       ELSE
@@ -412,7 +412,7 @@ ELSE IF (ukca_config%l_ukca_strat .OR. ukca_config%l_ukca_strattrop .OR.       &
     END IF
 
   ELSE IF (ukca_config%l_ukca_stratcfc) THEN
-    n_chem_tracers = 43 + 87
+    n_chem_tracers = 43
   END IF
   nr_therm       = 102        ! thermal reactions
   nr_phot        = 27         ! photolytic (ATA)
@@ -424,7 +424,7 @@ ELSE IF (ukca_config%l_ukca_offline) THEN
   n_chem_emissions = 8     ! 2D emission fields
   n_3d_emissions = 3       ! SO2_nat, BC & OC biomass
   n_aero_tracers = 7       ! DMS, SO2... aerosol precursor species
-  n_chem_tracers = 87
+  n_chem_tracers = 0
 
   ! add extra allocation for microplastics
   IF (ukca_config%l_ukca_mode .AND. glomap_config%i_mode_setup == 13) THEN
@@ -453,12 +453,12 @@ ELSE IF (ukca_config%l_ukca_offline) THEN
 ELSE IF (ukca_config%l_ukca_cristrat) THEN
   IF (.NOT. ukca_config%l_ukca_achem) THEN ! Without aerosol
     IF (ukca_config%i_ukca_chem_version >= 119) THEN  ! CRI-Strat 2 w/o aerosol
-      n_chem_tracers  = 171 + 87 ! advected chemical tracers (+9, -4)
+      n_chem_tracers  = 171   ! advected chemical tracers (+9, -4)
       n_aero_tracers  = 0    ! DMS, SO2... aerosol precursor species
       nr_therm        = 625  ! thermal reactions (+45 bimol, +8 termol)
       nr_phot         = 135  ! photolytic reacs
     ELSE  ! CRI-Strat without aerosol
-      n_chem_tracers  = 166 + 87 ! advected chemical tracers
+      n_chem_tracers  = 166    ! advected chemical tracers
       n_aero_tracers  = 0    ! DMS, SO2... aerosol precursor species
       nr_therm        = 572  ! thermal reactions
       nr_phot         = 121  ! photolytic reacs
@@ -476,7 +476,7 @@ ELSE IF (ukca_config%l_ukca_cristrat) THEN
         'MeCO2H    ','HOCH2CHO  ','NO_aircrft']
   ELSE ! With aerosol
     IF (ukca_config%i_ukca_chem_version >= 119) THEN  ! CRI-Strat 2 with aerosol
-      n_chem_tracers  = 171 + 87 ! advected chemical tracers (+9, -4)
+      n_chem_tracers  = 171   ! advected chemical tracers (+9, -4)
       n_aero_tracers  = 17    ! DMS, SO2... aerosol precursor species
       nr_phot         = 137     ! photolytic reacs
       IF (ukca_config%l_ukca_trophet) THEN
@@ -485,7 +485,7 @@ ELSE IF (ukca_config%l_ukca_cristrat) THEN
         nr_therm      = 646        ! thermal reactions  (+45 bimol, +8 termol)
       END IF
     ELSE ! CRI-Strat with aerosol
-      n_chem_tracers  = 166 + 87 ! advected chemical tracers
+      n_chem_tracers  = 166    ! advected chemical tracers
       n_aero_tracers  = 17    ! DMS, SO2... aerosol precursor species
       nr_phot         = 123     ! photolytic reacs
       IF (ukca_config%l_ukca_trophet) THEN

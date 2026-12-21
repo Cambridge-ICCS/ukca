@@ -2309,7 +2309,7 @@ INTEGER, INTENT(IN)  :: n_chem_tracers ! number of chemical tracers
 
 ! Tracer array
 REAL, INTENT(IN)     :: all_tracers(row_length, rows, model_levels,            &
-                                    n_chem_tracers)
+                                    n_chem_tracers + 87) ! FIXME: HACK
 
 INTEGER, INTENT(OUT) :: ierr           ! error code
 INTEGER :: l,m                   ! counters
@@ -2332,7 +2332,7 @@ ierr = 1
 ! set up location and molecular mass from c_species array
 IF (firstcall) THEN
 
-  DO m=1,n_chem_tracers
+  DO m=1,n_chem_tracers+87 ! FIXME: HACK
     DO l=1,n_chemdiags
       SELECT CASE (asad_chemdiags(l)%diag_type)
       CASE (cdout)
