@@ -375,7 +375,7 @@ IF (first_pass) THEN
 END IF
 !$OMP END CRITICAL (setup_jacobian_init)
 
-CALL spfuljac(n_points,cdt,f_min,nonzero_map,spfj)
+CALL spfuljac(n_points,cdt,f_min,spfj)
 
 ! Call forward Euler to make first guess, f_0 for f(t=n+1) (next timestep)
 CALL forward_euler(n_points, f, f_initial, f_min, nonzero_map, spfj)
@@ -447,7 +447,7 @@ DO iter=1,ukca_config%nrsteps
     GO TO 9999
   END IF
 
-  CALL spfuljac(n_points,cdt,f_min,nonzero_map,spfj)
+  CALL spfuljac(n_points,cdt,f_min,spfj)
 
   IF (ltrig .AND. printstatus == PrStatus_Diag) THEN
     WRITE(umMessage,"('Iteration ',i4)") iter
