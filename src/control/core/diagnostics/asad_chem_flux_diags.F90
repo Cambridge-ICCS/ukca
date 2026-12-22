@@ -2309,10 +2309,13 @@ INTEGER, INTENT(IN)  :: n_chem_tracers ! number of chemical tracers
 
 ! Tracer array
 REAL, INTENT(IN)     :: all_tracers(row_length, rows, model_levels,            &
-                                    n_chem_tracers)
+                                    n_chem_tracers + 87) ! FIXME: HACK
 
 INTEGER, INTENT(OUT) :: ierr           ! error code
 INTEGER :: l,m                   ! counters
+
+CHARACTER(LEN=errormessagelength) :: cmessage
+INTEGER :: errcode
 
 LOGICAL, SAVE :: firstcall=.TRUE.
 
@@ -2329,7 +2332,7 @@ ierr = 1
 ! set up location and molecular mass from c_species array
 IF (firstcall) THEN
 
-  DO m=1,n_chem_tracers
+  DO m=1,n_chem_tracers+87 ! FIXME: HACK
     DO l=1,n_chemdiags
       SELECT CASE (asad_chemdiags(l)%diag_type)
       CASE (cdout)
@@ -2340,6 +2343,18 @@ IF (firstcall) THEN
         END IF
       END SELECT
     END DO
+  END DO
+  DO l=1,n_chemdiags
+    IF (asad_chemdiags(l)%diag_type == cdout .AND.                            &
+        asad_chemdiags(l)%location <= 0) THEN
+      cmessage='SPECIES '//asad_chemdiags(l)%species                         &
+             //' IS NOT AN ADVECTED TRACER'
+      errcode=asad_chemdiags(l)%stash_number
+      WRITE(umMessage,'(2A,I0,A,I0)') cmessage, ' Error code: ',               &
+           errcode,' PE: ',mype
+      CALL umPrint(umMessage,src=RoutineName)
+      CALL ereport(ModuleName//':'//RoutineName,errcode,cmessage)
+    END IF
   END DO
 
   firstcall=.FALSE.
